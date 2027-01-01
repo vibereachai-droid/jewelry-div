@@ -1,0 +1,15 @@
+/* DIV Jewellery: navy and silver from the logo */
+.logo .logo-div{display:block;width:auto;height:58px}
+.bar .logo{letter-spacing:0;margin-right:0}
+.loader path{fill:none;stroke-width:5;animation:loader-draw 1.1s var(--slow) forwards}
+.offer__text .logo .logo-div{height:72px}
+@media (min-width:990px){
+  .section-header,.bar,.is-stuck .bar{height:138px}
+  .bar .logo{top:12px;padding:0}.bar .logo .logo-div{height:70px}
+  .bar__left,.bar__icons{top:24px}
+}
+@media (max-width:989px){
+  .section-header,.bar,.is-stuck .bar{height:68px}
+  .bar .logo{padding:0}.bar .logo .logo-div{height:50px}
+}
+name-pendant:not([data-np-dark]){--np-bg:#f5f5f7;--np-ink:#0c112f;--np-muted:#5c5f6b;--np-line:#d9dadf}

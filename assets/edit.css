@@ -1,0 +1,120 @@
+/* Homepage: campaign, The New Edit, jewellery for him and for her */
+.campaign{background:var(--page)}
+.campaign__pic{position:relative;display:block;overflow:hidden;background:#000}
+.campaign__pic picture{display:block;width:100%;height:100%}
+.campaign__pic img{width:100%;height:100%;object-fit:cover}
+.campaign__text{text-align:center}
+.campaign h1{font-weight:450;letter-spacing:-.025em;line-height:1.05}
+.campaign p{color:var(--ink)}
+.campaign .btn{width:100%}
+.edit h2,.worlds h2,.tale h2,.watches h2,.call :is(h1,h2){font-weight:450;letter-spacing:-.01em;line-height:1.1;text-transform:uppercase}
+.edit__row{display:grid;grid-auto-flow:column;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.edit__row::-webkit-scrollbar{display:none}
+.edit__row>li{scroll-snap-align:start;min-width:0}
+.piece-link{display:block;color:var(--ink);text-align:center}
+.piece-link__pic{position:relative;display:block;overflow:hidden;background:var(--stone)}
+.piece-link__pic img,.piece-link__pic svg{width:100%;height:100%;object-fit:cover}
+.piece-link__name{display:block;margin-top:20px;padding:0 8px;font-size:15px;font-weight:500;letter-spacing:.08em;line-height:1.4;text-transform:uppercase;text-wrap:balance}
+.piece-link__metal,.piece-link__price{display:block;margin-top:6px;font-size:15.5px;line-height:1.4;color:var(--muted)}
+.piece-link__price{font-weight:500;letter-spacing:.06em;color:var(--ink)}
+.allink{display:inline-flex;align-items:center;min-height:44px;font-size:14px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--ink)}
+.allink:hover{color:var(--muted)}
+.world{position:relative;display:block;overflow:hidden;color:#fff;background:#171513}
+.world img{width:100%;height:100%;object-fit:cover}
+.world::after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,rgb(12 10 9/.72))}
+.world__text{position:absolute;z-index:1;left:20px;right:20px;bottom:22px}
+.world h2{color:#fff}
+.world__go{display:inline-block;margin-top:10px;font-weight:500;font-size:16px;line-height:1.35}
+.world:focus-visible{outline-color:#fff;outline-offset:-6px}
+.worlds__links{display:flex;flex-wrap:wrap;justify-content:center;gap:0 22px}
+.worlds__links a{display:flex;align-items:center;min-height:44px;font-size:15px;color:var(--ink)}
+.worlds__links a:hover,.piece-link:hover .piece-link__name{color:var(--muted)}
+.tale__pic{display:block;overflow:hidden;background:#171513}
+.tale__pic img{width:100%;height:100%;object-fit:cover}
+.tale__links{display:flex;flex-wrap:wrap;align-items:center}
+.watches{background:var(--stone)}
+.watches h2::after{content:"";display:block;width:52px;height:1px;background:var(--ink)}
+.watches .under,.watches .quiet{display:table}
+.watches__row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.call__facts>*+*{margin-top:8px}
+.call__links{display:flex;flex-wrap:wrap;align-items:center}
+.call__pic{overflow:hidden;background:var(--stone)}.call__pic img{width:100%;height:100%;object-fit:cover}
+@media (max-width:989px){
+  .campaign__pic{aspect-ratio:4/5;width:100%;max-height:max(88vw,calc(100svh - 300px))}
+  .campaign__pic img{object-position:50% 30%}
+  .campaign__text{padding:22px 20px 8px}
+  .campaign h1{font-size:clamp(36px,10.6vw,46px)}
+  .campaign p{margin:6px 0 18px;font-size:17px;line-height:1.4}
+  .campaign .btn{min-height:50px}
+  .campaign__more{display:inline-flex;align-items:center;min-height:44px;margin-top:4px}
+  .edit{padding:40px 0 36px}
+  .edit h2{padding:0 20px;margin-bottom:16px;font-size:30px}
+  .edit__row{grid-auto-columns:calc((100vw - 20px - 12px*2)/2.12);gap:12px;padding:0 20px;scroll-padding-left:20px}
+  .edit__foot{padding:14px 20px 0}
+  .piece-link__pic{aspect-ratio:1}
+  .piece-link__name{margin-top:14px;padding:0 2px;font-size:13px;letter-spacing:.06em}.piece-link__metal,.piece-link__price{margin-top:4px;font-size:14px}
+  .worlds{padding-bottom:40px}
+  .worlds__pair{display:grid;gap:12px}
+  .world{aspect-ratio:4/4.8}
+  .world h2{font-size:32px}
+  .worlds__links{max-width:330px;margin:auto;padding-top:18px}
+  .stories{display:grid;gap:40px;padding-bottom:44px}
+  .tale__pic{aspect-ratio:1}.tale--wide .tale__pic{aspect-ratio:4/4.8}
+  .tale__text{padding:20px 20px 0}
+  .tale h2{font-size:30px}
+  .tale__text>p:not(.tale__links){margin-top:8px}
+  .tale__links{gap:4px 26px;margin-top:8px}.tale__links a:not(.allink){margin:9px 0}
+  .watches{padding:40px 0 44px}
+  .watches__text{padding:0 20px}
+  .watches h2{font-size:30px}.watches h2::after{margin:18px 0 12px}
+  .watches .under{margin:9px 0 14px}
+  .watches__row{gap:12px;margin-top:22px;padding:0 20px}
+  .watches .piece-link__pic{aspect-ratio:4/4.8}
+  .call{padding:0 0 48px}.call__text{padding:48px 20px 0}
+  .call--photo{padding-top:0}.call--photo .call__text{padding-top:24px}.call__pic{aspect-ratio:4/3.6}
+  .call :is(h1,h2){font-size:32px;margin-bottom:16px}
+  .call__links{gap:14px 26px;margin-top:22px}.call .btn{width:100%}.call__links .under{margin:9px 0}
+}
+@media (min-width:990px){
+  .campaign{display:grid;grid-template-columns:35.5fr 64.5fr;align-items:center;padding-top:12px}
+  .campaign__pic{order:2;aspect-ratio:1.79}
+  .campaign__text{padding:32px clamp(28px,4vw,64px)}
+  .campaign h1{font-size:clamp(38px,4.15vw,68px);white-space:nowrap}
+  .campaign p{margin:10px 0 40px;font-size:clamp(17px,1.7vw,26px)}
+  .campaign .btn{min-height:60px}
+  .campaign__more{display:inline-block;margin-top:26px;font-size:18px}
+  .edit{padding:48px clamp(28px,3.5vw,60px) 40px;text-align:center}
+  .edit h2{margin-bottom:28px;font-size:clamp(34px,3.4vw,54px)}
+  .edit__row{grid-auto-columns:calc((100% - 16px*3)/4);gap:16px}
+  .piece-link__pic{aspect-ratio:1}
+  .edit__row{padding-bottom:66px;margin-bottom:-48px}
+  .edit__foot{position:relative;padding-top:18px}
+  .worlds{padding:0 14px 56px}
+  .worlds__pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .world{aspect-ratio:1.12}.world img{object-position:50% 60%}.world img[src*="img-campaign-her"]{object-position:50% 14%}
+  .world__text{left:38px;right:38px;bottom:28px}
+  .world h2{font-size:clamp(26px,2.3vw,38px)}
+  .worlds__links{padding-top:22px;gap:0 34px}
+  .stories{display:grid;grid-template-columns:61fr 39fr;gap:14px;padding:0 14px 60px}
+  .tale__pic{height:clamp(340px,27.6vw,540px)}
+  .tale__text{padding:24px 28px 0}
+  .tale h2{font-size:clamp(28px,2.75vw,46px)}
+  .tale__text>p:not(.tale__links){margin-top:8px;font-size:18px}
+  .tale__links{gap:4px 34px;margin-top:14px;font-size:17px}
+  .watches{display:grid;grid-template-columns:minmax(260px,27fr) 73fr;padding:44px clamp(28px,3vw,50px) 48px clamp(28px,4.8vw,80px)}
+  .watches__text{padding:6px 24px 0 0}
+  .watches h2{font-size:clamp(28px,2.75vw,46px)}.watches h2::after{margin:26px 0 24px}
+  .watches .under{margin-bottom:16px;font-size:17px}.watches .quiet{font-size:16px}
+  .watches__row{gap:18px}.watches .piece-link__pic{aspect-ratio:1.42}
+  .watches__row:has(>:nth-child(3)){grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+  .call{padding:76px clamp(28px,4.8vw,80px) 80px}
+  .call__text{display:grid;grid-template-columns:1.35fr 1fr auto;gap:40px;align-items:center;max-width:1440px;margin:auto}
+  .call :is(h1,h2){font-size:clamp(32px,3.4vw,54px)}
+  .call__facts{font-size:17px}
+  .call__links{flex-direction:column;gap:18px}
+  .call--photo{display:grid;grid-template-columns:61fr 39fr;padding:14px 14px 60px}
+  .call--photo .call__pic{height:clamp(340px,30vw,580px)}
+  .call--photo .call__text{display:block;padding:0 clamp(28px,4vw,64px);margin:auto 0}.call--photo .call__facts{margin:22px 0 28px}.call--photo .call__links{flex-direction:row;gap:18px 30px}
+}
+
+.world img[src*="img-campaign-him"]{object-position:50% 100%}

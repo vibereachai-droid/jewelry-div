@@ -1,0 +1,111 @@
+/* Product page */
+.piece{max-width:1600px;margin:auto;padding:0 var(--side) var(--space)}
+.piece [hidden],.side [hidden]{display:none!important}
+.crumbs ol{display:flex;flex-wrap:wrap;gap:4px 10px;padding:20px 0 16px;font-size:16px;color:var(--muted)}
+.crumbs li+li::before{content:"/";margin-right:10px}
+.crumbs a:hover{color:var(--ink)}
+.piece__in{display:grid;grid-template-columns:minmax(0,1fr) minmax(340px,27vw);gap:clamp(40px,6vw,100px);padding-right:clamp(0px,3vw,48px)}
+.piece__pics{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-content:start}
+.piece__pics figure{position:relative;aspect-ratio:1;background:var(--stone);overflow:hidden}
+.piece__pics figure:first-child,.piece__pics figure:last-child:nth-child(even){grid-column:1/-1;aspect-ratio:8/7}
+.piece__pics img,.piece__pics video,.piece__pics iframe,.piece__pics svg{width:100%;height:100%;object-fit:cover;border:0}
+.piece__stick{position:sticky;top:92px}
+.piece h1{font-size:clamp(32px,2.6vw,42px)}
+.piece__text{margin-top:16px}
+.piece__text>*+*{margin-top:14px}
+.piece__text ul{padding-left:18px;list-style:disc}
+.piece__text li{padding:2px 0}
+.piece__price{margin:24px 0 18px;font-size:22px;color:var(--ink)}
+.piece__price--ask{font-size:17px;color:var(--muted)}
+.piece__price s{margin-left:10px;color:var(--muted);font-size:18px}
+.opt{margin-bottom:16px}
+.opt__row{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:8px}
+.opt__row label{color:var(--ink)}
+.opt__pick{position:relative;display:block}
+.opt select{appearance:none;width:100%;min-height:52px;padding:10px 44px 10px 16px;border:1px solid var(--edge);border-radius:0;background:var(--page);color:var(--ink);cursor:pointer}
+.opt select:focus-visible{outline:0;border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.opt .icon{position:absolute;right:16px;top:50%;width:16px;height:16px;margin-top:-8px;pointer-events:none}
+.piece__buy{width:100%;min-height:56px}
+.piece__error{margin-bottom:14px;color:var(--ink)}
+.piece__care{margin:22px 0;padding:14px 0;border:solid var(--line);border-width:1px 0}
+.piece__care li{display:flex;align-items:center;gap:14px;padding:5px 0}
+.piece__care .icon{color:var(--accent)}
+.piece__links{display:flex;flex-wrap:wrap;gap:12px 28px}
+.piece__ref{margin-top:18px;color:var(--muted);font-size:16px}
+
+/* Pieces to wear with it */
+.match{padding-bottom:calc(var(--space) + 24px)}
+.match__row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;padding:0 var(--side)}
+
+/* Packaging */
+.wrapping{display:grid;grid-template-columns:1fr 1fr;background:var(--stone)}
+.wrapping__pic{aspect-ratio:6/5;max-height:680px;width:100%;overflow:hidden;background:var(--stone)}
+.wrapping__pic img{width:100%;height:100%;object-fit:cover}
+.wrapping__text{align-self:center;padding:56px clamp(28px,7vw,120px);text-align:center}
+.wrapping__text p{margin:18px auto 0;max-width:36ch;text-wrap:balance}
+
+/* Shipping and returns */
+.care{padding:var(--space) var(--side);text-align:center}
+.care__in{display:grid;grid-template-columns:1fr 1fr;max-width:920px;margin:40px auto 0}
+.care__in>div{padding:6px 32px}
+.care__in>div+div{border-left:1px solid var(--line)}
+.care__in p{margin:10px 0 18px}
+
+/* Side panels */
+.side{position:fixed;inset:0 0 0 auto;width:min(520px,100vw);height:100dvh;max-width:none;max-height:none;margin:0;border:0;background:var(--page);color:var(--text);transform:translateX(100%);transition:transform .5s var(--slow),overlay .5s allow-discrete,display .5s allow-discrete}
+.side[open]{transform:none}
+@starting-style{.side[open]{transform:translateX(100%)}}
+.side::backdrop{background:rgb(38 40 43/0);transition:background-color .5s,overlay .5s allow-discrete,display .5s allow-discrete}
+.side[open]::backdrop{background:rgb(38 40 43/.42)}
+@starting-style{.side[open]::backdrop{background:rgb(38 40 43/0)}}
+html:has(.side[open]){overflow:hidden}
+.side__in{display:flex;flex-direction:column;height:100%}
+.side__head{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 20px 18px 40px;border-bottom:1px solid var(--line)}
+.side__head h2{font-size:30px}.side__head h2:focus{outline:0}
+.side__head button{display:grid;place-items:center;flex:none;width:48px;height:48px;color:var(--ink)}
+.side__body{flex:1;overflow:auto;overscroll-behavior:contain;padding:28px 40px 48px}
+.side__body p+p{margin-top:16px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;margin-bottom:26px;border-bottom:1px solid var(--line)}
+.tabs button{min-height:48px;margin-bottom:-1px;color:var(--muted)}
+.tabs button:hover{color:var(--ink)}
+.tabs [aria-selected=true]{color:var(--ink);font-weight:500}
+.sizes{width:100%;margin:26px 0;border-collapse:collapse;font-variant-numeric:lining-nums tabular-nums}
+.sizes th,.sizes td{padding:10px 8px;border-bottom:1px solid var(--line);font-weight:400;text-align:center}
+.sizes thead th{color:var(--muted);font-size:16px;vertical-align:bottom}
+.sizes tbody th{color:var(--ink)}
+
+@media (min-width:990px) and (max-width:1180px){.piece__in{gap:36px;padding-right:0}}
+@media (max-width:989px){
+  .piece{padding-bottom:64px}
+  .crumbs ol{flex-wrap:nowrap;padding:14px 0 12px;font-size:15px;white-space:nowrap}.crumbs li:last-child{overflow:hidden;text-overflow:ellipsis}
+  .piece__in{grid-template-columns:minmax(0,1fr);gap:26px;padding:0}
+  .piece__pics{display:flex;gap:8px;margin:0 calc(var(--side)*-1);padding:0 var(--side);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 var(--side);scrollbar-width:none}
+  .piece__pics::-webkit-scrollbar{display:none}
+  .piece__pics figure,.piece__pics figure:first-child,.piece__pics figure:last-child:nth-child(even){flex:0 0 88%;aspect-ratio:1;scroll-snap-align:start}
+  .piece__pics figure:only-child{flex-basis:100%}
+  .piece__stick{position:static}
+  .match__row{grid-template-columns:1fr 1fr;gap:28px 12px;padding:0 20px}
+  .wrapping{grid-template-columns:minmax(0,1fr)}.wrapping__text{padding:44px 24px 52px}
+  .care__in{margin-top:28px}
+}
+@media (max-width:599px){
+  .care__in{grid-template-columns:1fr}.care__in>div{padding:0 0 28px}.care__in>div+div{border-left:0;border-top:1px solid var(--line);padding:28px 0 0}
+  .side__head{padding:14px 12px 14px 20px}.side__head h2{font-size:26px}.side__body{padding:20px 20px 40px}
+}
+@media (prefers-reduced-motion:reduce){.side,.side::backdrop{transition:none}}
+#shopify-section-top+.shopify-section>.match{padding-top:var(--space)}
+
+/* Gold shown as its own color */
+.opt__pick[hidden]{display:none}
+.shades{display:flex;flex-wrap:wrap;gap:14px;margin-top:4px}
+.shade{width:48px;height:48px;padding:5px;border:1px solid transparent;border-radius:50%;background:none;cursor:pointer}
+.shade::before{content:"";display:block;width:100%;height:100%;border-radius:50%;background:var(--shade)}
+.shade[aria-checked=true]{border-color:var(--ink)}
+@media (hover:hover){.shade:hover{border-color:var(--edge)}.shade[aria-checked=true]:hover{border-color:var(--ink)}}
+.shade:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.shades__name{color:var(--muted)}
+
+/* Diamond shapes shown as the stone itself */
+.shades--gem{display:grid;grid-template-columns:repeat(5,minmax(0,78px));gap:6px}
+.shade--gem{width:100%;height:auto;padding:7px;border-radius:0}
+.shade--gem::before{display:none}

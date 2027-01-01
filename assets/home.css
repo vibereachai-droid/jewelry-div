@@ -1,0 +1,77 @@
+/* Home page and Journal */
+
+
+/* Collections row */
+.tiles{padding:var(--space) 0}
+.tiles__row{display:grid;grid-template-columns:repeat(var(--n,6),minmax(0,1fr));gap:var(--gap);padding:0 var(--side);max-width:1640px;margin:auto}
+.tile{display:block;text-align:center;color:var(--ink)}
+.tile__pic{display:grid;place-items:center;aspect-ratio:1;overflow:hidden;background:var(--stone)}
+.tile__pic img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--out)}
+.tile__pic .mark{width:30%;color:var(--accent)}
+.tile:hover .tile__pic img{transform:scale(1.04)}
+.tile__name{display:inline-block;margin-top:18px;padding-bottom:4px;font-size:14px;letter-spacing:.1em;text-transform:uppercase;transition:color .25s}
+.tile:hover .tile__name{color:var(--accent)}
+.tiles__all,.house__all{margin-top:44px;text-align:center}
+.all-collections{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(46%,280px),1fr));gap:48px var(--gap)}
+
+/* For Him, for Her */
+
+/* Journal stories */
+.house{padding:var(--space) 0}
+.house__grid{display:grid;grid-template-columns:1.45fr 1fr;grid-template-rows:1fr 1fr;gap:var(--gap) clamp(24px,3.4vw,56px);padding:0 var(--side);max-width:1640px;margin:auto}
+.story-link{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:clamp(18px,2vw,32px);color:var(--ink)}
+.story-link--main{grid-row:1/3;display:block}
+.story-link__pic{display:block;overflow:hidden;background:var(--stone);aspect-ratio:4/5;height:100%;width:100%}
+.story-link--main .story-link__pic{aspect-ratio:3/2;height:auto}
+.story-link__pic img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--out)}
+.story-link:hover .story-link__pic img{transform:scale(1.025)}
+.story-link--main .story-link__text{display:block;padding-top:24px;max-width:600px}
+.story-link strong{display:block;font-family:var(--serif);font-weight:400;font-size:24px;line-height:1.22;text-wrap:balance}
+.story-link--main strong{font-size:clamp(28px,2.4vw,36px)}
+.story-link__words{display:block;margin:10px 0 14px;color:var(--text)}
+
+/* Instagram row */
+.insta{padding-bottom:0}
+.insta .title{margin-bottom:34px}
+.insta__row{display:grid;grid-template-columns:repeat(var(--n,6),minmax(0,1fr));gap:4px}
+.insta__row a{display:block;aspect-ratio:1;overflow:hidden;background:var(--stone)}
+.insta__row img{width:100%;height:100%;object-fit:cover;transition:opacity .4s}
+.insta__row a:hover img{opacity:.84}
+.insta__row a:focus-visible{outline-offset:-6px}
+
+/* Journal and article pages */
+.journal__grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:64px clamp(20px,2.4vw,40px);margin-top:56px}
+.journal__empty{text-align:center}
+.entry{display:block;text-align:center;color:var(--ink)}
+.entry__pic{display:grid;place-items:center;aspect-ratio:4/5;overflow:hidden;background:var(--stone);margin-bottom:24px}
+.entry__pic img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--out)}
+.entry__pic .mark{width:26%;color:var(--accent)}
+.entry:hover .entry__pic img{transform:scale(1.025)}
+.entry strong{display:block;font-family:var(--serif);font-weight:400;font-size:26px;line-height:1.22;text-wrap:balance}
+.entry__words{display:block;margin:10px auto 14px;max-width:38ch;color:var(--text)}
+.article{padding:72px var(--side) var(--space);max-width:1440px;margin:auto}
+.article .article__date{margin:0 0 14px;font-size:16px}
+.article__pic{margin-bottom:56px;background:var(--stone)}
+.article__pic img{width:100%;max-height:76vh;object-fit:cover}
+.article .prose{margin:auto;font-size:19px;line-height:1.65}
+.article__back{margin-top:56px;text-align:center}
+
+@media (max-width:989px){
+  .tiles__row{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 12px}
+  .tile__name{margin-top:14px;font-size:13px}
+  .house__grid{grid-template-columns:minmax(0,1fr);grid-template-rows:none;gap:36px}
+  .story-link--main{grid-row:auto}
+  .story-link{grid-template-columns:2fr 3fr;align-items:start}
+  .story-link strong{font-size:21px}.story-link--main strong{font-size:27px}
+  .story-link:not(.story-link--main) .story-link__pic{height:auto}
+  .story-link--main .story-link__text{padding-top:18px}
+  .journal__grid{gap:48px 20px;margin-top:36px}
+  .article{padding-top:48px}.article__pic{margin:0 calc(var(--side)*-1) 36px}.article .prose{font-size:18px}
+}
+@media (min-width:700px) and (max-width:989px){.tiles__row{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:989px){
+}
+@media (max-width:699px){
+  .journal__grid{grid-template-columns:minmax(0,1fr)}
+  .insta__row{grid-template-columns:repeat(3,minmax(0,1fr))}
+}

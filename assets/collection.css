@@ -1,0 +1,105 @@
+/* Collection page */
+.col{padding-bottom:var(--space)}
+.col [hidden]{display:none!important}
+.col__head{text-align:center}
+.col__words{padding:64px var(--side) 48px}
+.col__head h1{font-size:clamp(36px,3.9vw,62px)}
+.col__text{max-width:52ch;margin:14px auto 0;font-size:18px;text-wrap:balance}
+@media (min-width:990px){.col__head--photo h1{font-size:clamp(32px,3.2vw,54px)}}
+.col__pic{overflow:hidden;background:#171513}
+.col__pic img{width:100%;height:100%;object-fit:cover}
+@media (min-width:990px){.col__head--photo{display:grid;grid-template-columns:35.5fr 64.5fr;align-items:center;margin-bottom:40px;padding-top:12px}.col__head--photo .col__pic{order:2;aspect-ratio:2.2}}
+
+/* Filters and sorting */
+.col .col__bar[hidden]{display:none}
+.col__bar{position:relative;z-index:5;display:flex;align-items:center;gap:28px;margin:0 var(--side);border:solid var(--line);border-width:1px 0;min-height:60px}
+.col__open,.filters__head,.filters__foot{display:none}
+html:not(.js) [data-sample] :is(.col__open,.filters,.col__sort){display:none}
+.filters__list{display:flex;gap:30px}
+.fil{position:relative}
+.fil summary{display:flex;align-items:center;gap:8px;min-height:60px;list-style:none;cursor:pointer;color:var(--ink);white-space:nowrap}
+.fil summary::-webkit-details-marker{display:none}
+.fil summary .icon{width:14px;height:14px;transition:transform .3s var(--out)}
+.fil[open] summary .icon{transform:rotate(180deg)}
+.fil__box{position:absolute;left:-20px;top:100%;min-width:250px;max-height:380px;overflow:auto;padding:14px 20px 18px;background:var(--page);border:1px solid var(--line)}
+.tick{display:flex;align-items:center;gap:12px;min-height:40px;cursor:pointer;color:var(--ink)}
+.tick input{appearance:none;flex:none;width:18px;height:18px;border:1px solid var(--edge);background:var(--page);cursor:pointer}
+.tick input:checked{background:var(--accent);border-color:var(--accent);box-shadow:inset 0 0 0 3px var(--page)}
+.tick:hover span{color:var(--muted)}
+.tick small{margin-left:auto;color:var(--muted);font-size:15px}
+.tick.is-none{color:var(--muted);cursor:default}.tick.is-none span{text-decoration:none}
+.fil__price{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding-top:6px}
+.fil__price span{display:block;margin-bottom:4px;color:var(--muted);font-size:16px}
+.fil__price input{appearance:textfield;width:100%;min-width:0;min-height:46px;padding:8px 10px;border:1px solid var(--edge);border-radius:0;background:var(--page);color:var(--ink)}
+.fil__price input::-webkit-inner-spin-button{display:none}
+.col__count{margin-left:auto;color:var(--muted);white-space:nowrap}
+.col__sort{display:flex;align-items:center;gap:10px}
+.col__sort label{color:var(--muted);white-space:nowrap}
+.col__sort>span{position:relative;display:block}
+.col__sort select{appearance:none;min-height:46px;padding:0 24px 0 0;border:0;border-radius:0;background:none;color:var(--ink);cursor:pointer;field-sizing:content}
+.col__sort .icon{position:absolute;right:0;top:50%;width:14px;height:14px;margin-top:-7px;pointer-events:none}
+.col__active{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;padding:0 var(--side);margin-top:16px}
+.col__active:empty{display:none}
+.col__active :is(a,button):not(.textlink){display:flex;align-items:center;gap:8px;min-height:36px;color:var(--ink)}
+.col__active .icon{width:13px;height:13px}
+.col__grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-flow:dense;gap:76px 16px;padding:0 var(--side);margin-top:32px;transition:opacity .25s}
+/* A worn picture among the pieces: four boxes in size, by turns on the right and on the left. The last one closes the final row. */
+.col__look{position:relative;overflow:hidden;background:var(--stone)}
+.col__look[hidden]{display:none}
+.col__look--right{grid-column:3/span 2;grid-row:span 2}.col__look--left{grid-column:1/span 2;grid-row:span 2}
+.col__look--end{grid-column:auto/span var(--end,1);min-height:100%}
+.look{position:absolute;inset:0;display:flex;align-items:flex-end;color:#fff}
+.look img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.6s var(--out)}
+.look::after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(rgb(20 22 24/0),rgb(20 22 24/.62))}
+.look__text{position:relative;z-index:1;display:block;padding:0 28px 26px}
+.look__text b{display:block;font-family:var(--serif);font-weight:450;font-size:clamp(23px,2.1vw,34px);line-height:1.12;letter-spacing:-.01em;text-transform:uppercase;margin-bottom:12px}
+.col__look--end .look__text{padding:0 20px 22px}.col__look--end .look__text b{font-size:23px}
+.look__text i{font-style:normal;font-size:16px;font-weight:500}
+@media (hover:hover){.look:hover img{transform:scale(1.035)}}
+.is-busy .col__grid{opacity:.45}
+.col__none{padding:80px var(--side);text-align:center}
+.col__none .textlink{margin-left:10px}
+
+@media (max-width:1180px){.filters__list{gap:22px}.col__bar{gap:20px}.col__sort label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+@media (max-width:989px){
+  .col__words{padding:36px 20px 28px}.col__head h1{font-size:34px}.col__text{margin-top:10px;font-size:16px}
+  .col__head--photo .col__pic{aspect-ratio:4/3.4}.col__head--photo .col__words{padding-top:24px}
+  .col__bar{gap:0 12px;justify-content:space-between;flex-wrap:wrap}
+  .js .col__open{display:flex;align-items:center;gap:10px;min-height:54px;color:var(--ink)}
+  .col__open .icon{width:20px;height:20px}
+  .col__count{margin:0;order:9;flex-basis:100%;padding:11px 0;border-top:1px solid var(--line);font-size:16px}
+  .filters{flex-basis:100%}.filters__list{display:block}
+  .fil{border-bottom:1px solid var(--line)}.fil summary{justify-content:space-between}
+  .fil__box{position:static;border:0;padding:0 0 16px;max-height:none}
+  .tick{min-height:46px}
+  .js .filters{position:fixed;inset:0;z-index:70;display:flex;flex-direction:column;background:var(--page);transform:translateX(-100%);visibility:hidden;transition:transform .45s var(--slow),visibility 0s .45s}
+  .js .filters.is-open{transform:none;visibility:visible;transition:transform .45s var(--slow),visibility 0s}
+  .filters__head{display:flex;align-items:center;justify-content:space-between;padding:10px 8px 10px 20px;border-bottom:1px solid var(--line)}
+  .filters__head h2{font-size:26px}
+  .filters__head button{display:grid;place-items:center;width:48px;height:48px;color:var(--ink)}
+  .filters__list{flex:1;overflow:auto;padding:0 20px;overscroll-behavior:contain}
+  .filters__foot{display:block;padding:16px 20px calc(16px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}.filters__foot .btn{width:100%}
+  .col__grid{grid-template-columns:1fr 1fr;gap:28px 12px;padding:0 20px;margin-top:20px}
+  .col__look--right,.col__look--left{grid-column:1/-1;grid-row:auto;aspect-ratio:1;margin:0 -20px}
+  .col__look--end{grid-column:auto/span var(--end-small,1)}.col__look--end.is-wide{aspect-ratio:4/3}
+  .look__text,.col__look--end .look__text{padding:0 16px 18px}.col__look--end:not(.is-wide) .look__text{padding:0 12px 16px}.col__look--end:not(.is-wide) .look__text b{font-size:18px}
+  html:has(.filters.is-open){overflow:hidden}
+  .col__bar:has(.filters.is-open){z-index:60}
+}
+@media (prefers-reduced-motion:reduce){.js .filters,.js .filters.is-open{transition:none}}
+
+/* Gold filters show the color itself */
+.tick--shade input,.tick--shade input:checked{width:30px;height:30px;padding:4px;border:1px solid transparent;border-radius:50%;background:var(--shade) content-box;box-shadow:none}
+.tick--shade input:checked{border-color:var(--ink)}
+
+/* Shape filters show the diamond itself; the name is there for screen readers and on hover */
+.fil__box:has(.tick--gem){width:478px}
+.fil__box ul:has(.tick--gem){display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.tick--gem{position:relative;display:block;min-height:0;padding:9px}
+.tick--gem input,.tick--gem input:checked{position:absolute;inset:0;width:100%;height:100%;border:1px solid transparent;background:none;box-shadow:none}
+.tick--gem input:checked{border-color:var(--ink)}
+.tick--gem span,.tick--gem small{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.tick--gem.is-none .gem{opacity:.28}.tick--gem.is-none input{cursor:default}
+@media (hover:hover){.tick--gem input:not(:checked):not(:disabled):hover{border-color:var(--edge)}}
+@media (min-width:990px){.col:has([data-fil=cut][open]) [data-none]{padding-top:250px}}
+@media (max-width:989px){.fil__box:has(.tick--gem){width:auto}.tick--gem{padding:7px}}

@@ -1,0 +1,209 @@
+/* Name pendant designer. Everything is scoped to <name-pendant>.
+   A theme can set: --np-bg, --np-ink, --np-sticky-top (height of a sticky header), --np-stage-height. */
+
+name-pendant {
+  --np-bg: #f6f3ec;
+  --np-ink: #1c1a17;
+  --np-muted: #676054;
+  --np-line: #d6cfc0;
+  --np-note: #7d431c;
+  display: block;
+  container: np / inline-size;
+  isolation: isolate;
+  box-sizing: border-box;
+  background: var(--np-bg);
+  color: var(--np-ink);
+  font: inherit;
+  line-height: 1.45;
+  text-align: left;
+  -webkit-tap-highlight-color: transparent;
+}
+name-pendant[data-np-dark] {
+  --np-bg: #151412;
+  --np-ink: #f3efe6;
+  --np-muted: #ada597;
+  --np-line: #3d3a34;
+  --np-note: #e3b78f;
+  color-scheme: dark;
+}
+name-pendant:not(:has(.np-layout)) { min-height: 100svh; } /* before the script runs */
+
+name-pendant :where(*) { box-sizing: border-box; }
+name-pendant [hidden] { display: none !important; }
+name-pendant :is(p, h2, dl, dt, dd, fieldset, legend) { margin: 0; padding: 0; border: 0; min-width: 0; }
+name-pendant :is(p, dt, dd, label, legend, span) { font: inherit; letter-spacing: inherit; color: inherit; text-transform: none; }
+.np-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ---------- Layout ---------- */
+
+.np-stage {
+  position: sticky;
+  top: var(--np-sticky-top, 0px);
+  z-index: 1;
+  height: var(--np-stage-height, 56svh);
+  min-height: 240px;
+  overflow: hidden;
+  box-shadow: 0 -2px 0 var(--np-bg); /* no sliver of the panel above it at fractional zoom */
+  background: var(--np-bg);
+}
+.np-canvas { position: absolute; inset: 0; }
+.np-panel { container: np-panel / inline-size; isolation: isolate; padding: 28px 20px 40px; }
+.np-panel-inner { display: grid; gap: 32px; max-width: 620px; margin: 0 auto; }
+
+/* Keep a focused control clear of the sticky stage. */
+.np-panel :is(input, button) { scroll-margin-top: calc(var(--np-stage-height, 56svh) + var(--np-sticky-top, 0px) + 40px); scroll-margin-bottom: 24px; }
+
+@container np (min-width: 600px) { .np-panel { padding: 40px 40px 56px; } }
+@container np (min-width: 880px) {
+  .np-layout { display: grid; grid-template-columns: minmax(0, 62fr) minmax(0, 38fr); align-items: start; }
+  .np-stage { height: var(--np-stage-height, calc(100svh - var(--np-sticky-top, 0px))); min-height: 480px; max-height: 1100px; }
+  .np-panel { padding: 48px clamp(28px, 3.4cqi, 56px) 64px; }
+  .np-panel-inner { margin: 0; }
+  .np-panel :is(input, button) { scroll-margin-top: calc(var(--np-sticky-top, 0px) + 56px); }
+}
+
+/* ---------- Stage messages ---------- */
+
+.np-layout :is(.np-loading, .np-failed) {
+  position: absolute; inset: 0; display: grid; place-content: center;
+  padding: 24px; text-align: center; color: var(--np-muted); pointer-events: none;
+}
+.np-failed { max-width: 26em; margin: auto !important; }
+.np-loading { animation: np-appear .6s .4s both; }
+.np-layout .np-drag {
+  position: absolute; inset: auto 0 14px; text-align: center; pointer-events: none;
+  font-size: .8125em; color: var(--np-muted); opacity: 0; transition: opacity .5s;
+}
+[data-state='ready'] .np-stage[data-view='studio']:not(.np-touched) .np-drag { opacity: 1; }
+@keyframes np-appear { from { opacity: 0; } }
+
+/* ---------- Changing one diamond ---------- */
+
+.np-pick { position: absolute; z-index: 2; inset: auto 0 0; padding: 4px 8px 8px; background: var(--np-bg); border: 0 solid var(--np-line); border-top-width: 1px; }
+.np-pick-head { display: flex; align-items: center; gap: 12px; min-height: 44px; padding-left: 6px; font-size: .9375em; }
+.np-pick-head p { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.np-pick-cuts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+name-pendant :is(.np-pick-cut, .np-close, .np-link) {
+  display: grid; place-items: center; min-width: 0; min-height: 44px; margin: 0; padding: 0; cursor: pointer; appearance: none;
+  border: 0; border-radius: 0; background: none; box-shadow: none; color: var(--np-muted); font: inherit; letter-spacing: 0; text-transform: none;
+}
+name-pendant .np-pick-cut[aria-pressed='true'] { color: var(--np-ink); box-shadow: inset 0 0 0 1.5px var(--np-ink); }
+name-pendant .np-pick-cut { gap: 4px; padding: 8px 4px; font-size: .84em; }
+name-pendant .np-pick-cut .np-cut { width: 52px; height: 52px; }
+name-pendant .np-close { width: 44px; color: var(--np-ink); }
+.np-close::before { content: ''; width: 15px; height: 15px; background: linear-gradient(45deg, #0000 47%, currentColor 47% 53%, #0000 53%), linear-gradient(-45deg, #0000 47%, currentColor 47% 53%, #0000 53%); }
+name-pendant .np-link { width: fit-content; color: var(--np-ink); font-size: .875em; font-weight: 500; text-decoration: none; }
+.np-pick-head .np-link { font-size: 1em !important; }
+name-pendant .np-link:disabled { visibility: hidden; }
+name-pendant :is(.np-pick-cut, .np-close, .np-link):focus-visible { outline: 2px solid var(--np-ink); outline-offset: -2px; }
+@media (hover: hover) { name-pendant .np-pick-cut:hover { color: var(--np-ink); } }
+@container np (min-width: 600px) {
+  .np-pick { inset: var(--np-y, 12px) auto auto var(--np-x, 12px); width: 300px; border-width: 1px; }
+}
+
+/* ---------- Fields ---------- */
+
+name-pendant .np-heading { font: inherit; font-size: 1.75em; line-height: 1.2; letter-spacing: 0; color: inherit; text-transform: none; text-wrap: balance; }
+.np-legend { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; width: 100%; margin-bottom: 10px !important; }
+name-pendant legend.np-legend { float: none; }
+name-pendant .np-value { color: var(--np-muted); font-size: .875em; }
+
+name-pendant .np-input {
+  display: block; width: 100%; height: 56px; margin: 0; padding: 0; border: 0; border-radius: 0;
+  border-bottom: 1px solid var(--np-ink); background: none; box-shadow: none; outline: 0; appearance: none;
+  font: inherit; font-size: max(16px, 1.625em); line-height: 1.2; letter-spacing: 0; color: inherit; text-transform: none;
+}
+name-pendant .np-input:focus { box-shadow: 0 1px 0 0 var(--np-ink); }
+name-pendant .np-input:focus-visible { outline: 2px solid var(--np-ink); outline-offset: 4px; box-shadow: none; }
+.np-notes { min-height: 3em; padding-top: 8px; font-size: .875em; }
+name-pendant .np-hint { color: var(--np-muted); }
+name-pendant .np-message { color: var(--np-note); }
+.np-message:empty { display: none; }
+.np-field:has(.np-notes) { margin-bottom: -16px; }
+
+/* Cells share hairlines; the chosen one gets an ink frame. */
+.np-cells { display: grid; grid-template-columns: repeat(var(--np-columns), minmax(0, 1fr)); padding: 0 1px 1px 0; }
+.np-cells[data-columns='2'] { --np-columns: 2; }
+.np-cells[data-columns='3'] { --np-columns: 3; }
+.np-cells[data-columns='4'] { --np-columns: 2; }
+.np-cell { position: relative; margin: 0 -1px -1px 0; border: 1px solid var(--np-line); min-height: 48px; }
+name-pendant .np-cell input {
+  position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; min-width: 0; margin: 0;
+  opacity: 0; appearance: none; cursor: pointer;
+}
+name-pendant .np-cell label {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+  height: 100%; margin: 0; padding: 10px 6px; text-align: center; line-height: 1.25; font-size: .9375em;
+  color: var(--np-muted); transition: color .2s;
+}
+.np-cell:has(input:checked) { border-color: var(--np-ink); box-shadow: inset 0 0 0 1px var(--np-ink); z-index: 1; }
+name-pendant .np-cell :checked + label { color: var(--np-ink); }
+.np-cell:has(input:focus-visible) { outline: 2px solid var(--np-ink); outline-offset: 3px; z-index: 2; }
+@media (hover: hover) { name-pendant .np-cell:hover label { color: var(--np-ink); } }
+
+/* The customer's name in each lettering, sized so twelve letters still fit. */
+.np-sample {
+  display: grid; place-items: center; height: 44px; white-space: nowrap; line-height: 1 !important;
+  font-size: min(30px, calc((33cqi - 18px) / (var(--np-letters, 4) * .56))) !important;
+  opacity: 0; transition: opacity .4s;
+}
+[data-state='ready'] .np-sample { opacity: 1; }
+[data-state='failed'] .np-sample { display: none; }
+
+.np-swatch { width: 28px; height: 28px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgb(0 0 0 / .14); }
+.np-swatch[data-metal='yellow'] { background: #dcb866; }
+.np-swatch[data-metal='white'] { background: #e9e8e4; }
+.np-swatch[data-metal='rose'] { background: #dfa88d; }
+.np-group-metal label { padding-block: 14px !important; }
+
+name-pendant .np-cut { display: block; width: 72px; height: 72px; max-width: 100%; object-fit: contain; }
+.np-text { max-width: 100%; }
+.np-text small { font-size: .84em; opacity: .85; }
+@container np-panel (max-width: 339px) { .np-text small { display: none; } }
+
+.np-single { margin-top: -14px; font-size: .875em; }
+.np-single .np-link { font-size: 1em !important; }
+.np-layout:not([data-state='ready']) .np-single { display: none; } /* nothing to tap */
+
+.np-diamonds, .np-diamond-options { display: grid; gap: 24px; }
+.np-views { display: grid; gap: 32px 20px; }
+@container np-panel (min-width: 400px) {
+  .np-views { grid-template-columns: 1fr 1fr; }
+}
+@container np-panel (min-width: 440px) { .np-cells[data-columns='4'] { --np-columns: 4; } }
+
+/* ---------- Price and buttons ---------- */
+
+.np-summary { display: grid; gap: 16px; padding-top: 28px; border-top: 1px solid var(--np-line); }
+.np-total { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 16px; }
+name-pendant .np-amount { font-size: 1.75em; line-height: 1.2; font-variant-numeric: lining-nums tabular-nums; }
+.np-lines { display: grid; gap: 4px; font-size: .875em; }
+name-pendant .np-lines :is(dt, dd) { color: var(--np-muted); }
+.np-lines > div { display: flex; justify-content: space-between; gap: 16px; }
+.np-lines dd { font-variant-numeric: lining-nums tabular-nums; }
+.np-actions { display: grid; gap: 12px; padding-top: 8px; }
+name-pendant .np-button {
+  display: block; width: 100%; min-height: 52px; margin: 0; padding: 12px 20px; cursor: pointer; appearance: none;
+  border: 1px solid var(--np-ink); border-radius: 0; background: none; box-shadow: none; color: var(--np-ink);
+  font: inherit; line-height: 1.3; letter-spacing: 0; text-transform: none; text-align: center; transition: background-color .2s, color .2s;
+}
+name-pendant .np-add { background: var(--np-ink); color: var(--np-bg); }
+@media (hover: hover) {
+  name-pendant .np-download:not(:disabled):hover { background: var(--np-ink); color: var(--np-bg); }
+  name-pendant .np-add:not(:disabled):hover { background: none; color: var(--np-ink); }
+}
+name-pendant .np-button:focus-visible { outline: 2px solid var(--np-ink); outline-offset: 3px; }
+name-pendant .np-button:is(:disabled, [aria-disabled='true']) { border-color: var(--np-line); background: none; color: var(--np-muted); cursor: default; }
+.np-message a { color: inherit; font-weight: 500; text-decoration: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  name-pendant *, name-pendant *::before { animation: none !important; transition: none !important; }
+}
+@media (forced-colors: active) {
+  .np-cell:has(input:checked) { outline: 2px solid Highlight; outline-offset: -2px; }
+}
+
+/* Without a preview the stage is only a note: do not let it fill a phone. */
+@container np (max-width: 879px) {
+  [data-state='failed'] .np-stage { position: relative; height: 160px; min-height: 0; }
+}
