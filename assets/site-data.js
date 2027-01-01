@@ -42,6 +42,40 @@ window.SITE = {
      "title": "Default Title"
     }
    ]
+  },
+  {
+   "title": "Round and Pear Diamond Drop Earrings",
+   "url": "round-and-pear-diamond-drop-earrings.html",
+   "image": "assets/img-drop-front.jpg",
+   "cad": 18500,
+   "usd": 13300,
+   "variants": [
+    {
+     "id": 1030,
+     "title": "Petite"
+    },
+    {
+     "id": 1031,
+     "title": "Classic"
+    },
+    {
+     "id": 1032,
+     "title": "Grand"
+    }
+   ]
+  },
+  {
+   "title": "Initial G Diamond Pendant",
+   "url": "initial-g-diamond-pendant.html",
+   "image": "assets/img-g-1-front.jpg",
+   "cad": 2450,
+   "usd": 1750,
+   "variants": [
+    {
+     "id": 1040,
+     "title": "Default Title"
+    }
+   ]
   }
  ],
  "words": {
